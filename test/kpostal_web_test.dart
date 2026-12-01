@@ -108,6 +108,68 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('배송지 검색'), findsOneWidget);
     });
+
+    testWidgets('showKakaoAddressSearch picks a sheet on a narrow screen',
+        (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(app((context) => GestureDetector(
+            onTap: () => showKakaoAddressSearch(context, title: '좁은 화면'),
+            child: const Text('open'),
+          )));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      final panel = tester.getRect(find.text('좁은 화면'));
+      // The sheet takes 90% of the height, so its title sits low on screen.
+      expect(panel.top, greaterThan(844 * 0.05));
+      expect(panel.top, lessThan(844 * 0.2));
+    });
+
+    testWidgets('KakaoAddressField shows the hint, then the initial value',
+        (tester) async {
+      await tester.pumpWidget(app((_) => KakaoAddressField(onChanged: (_) {})));
+      expect(find.text('주소 검색'), findsOneWidget);
+
+      await tester.pumpWidget(app((_) => KakaoAddressField(
+            key: const ValueKey('withValue'),
+            initialValue: KakaoAddress.fromJson(_sample),
+            onChanged: (_) {},
+          )));
+      expect(find.text('(13529) 경기 성남시 분당구 판교역로 166'), findsOneWidget);
+    });
+
+    testWidgets(
+        'KakaoAddressField opens the search and keeps the value on close',
+        (tester) async {
+      var changed = 0;
+      await tester.pumpWidget(app((_) => KakaoAddressField(
+            hintText: '주소를 검색하세요',
+            title: '주소 찾기',
+            onChanged: (_) => changed++,
+          )));
+      await tester.tap(find.text('주소를 검색하세요'));
+      await tester.pumpAndSettle();
+      expect(find.text('주소 찾기'), findsOneWidget);
+
+      await tester.tap(find.text('✕'));
+      await tester.pumpAndSettle();
+      expect(find.text('주소를 검색하세요'), findsOneWidget);
+      expect(changed, 0);
+    });
+
+    testWidgets('KakaoAddressField builder gets openSearch', (tester) async {
+      await tester.pumpWidget(app((_) => KakaoAddressField(
+            onChanged: (_) {},
+            builder: (context, address, openSearch) => GestureDetector(
+              onTap: openSearch,
+              child: Text(address?.roadAddress ?? 'custom'),
+            ),
+          )));
+      await tester.tap(find.text('custom'));
+      await tester.pumpAndSettle();
+      expect(find.text('주소 검색'), findsOneWidget);
+    });
   });
 }
 

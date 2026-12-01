@@ -1,6 +1,6 @@
 name: kpostal_web
 description: Korean postal address search for Flutter Web using the Kakao Postcode service. Works with package:web, dart:js_interop and Wasm builds.
-version: 1.0.1
+version: 1.1.0
 homepage: https://github.com/dev-tryit/kpostal_web
 repository: https://github.com/dev-tryit/kpostal_web
 issue_tracker: https://github.com/dev-tryit/kpostal_web/issues
@@ -14,6 +14,10 @@ topics:
 platforms:
   web:
 screenshots:
+  - description: Tap the form field, search and pick an address on a phone-sized screen.
+    path: screenshots/demo-mobile.gif
+  - description: The form field filled with the picked address.
+    path: screenshots/wasm-9-field-filled.png
   - description: Address search in a dialog.
     path: screenshots/wasm-1-dialog-open.png
   - description: Bottom sheet on a phone-sized screen.

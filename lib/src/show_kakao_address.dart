@@ -9,6 +9,41 @@ const Color _surfaceColor = Color(0xFFFFFFFF);
 const Color _textColor = Color(0xFF1F1F1F);
 const Color _dividerColor = Color(0xFFE6E6E6);
 
+/// Screen width below which [showKakaoAddressSearch] uses a bottom sheet.
+const double kKakaoAddressSheetBreakpoint = 600;
+
+/// Opens the address search in the form that fits the screen.
+///
+/// Uses [showKakaoAddressBottomSheet] when the screen is narrower than
+/// [kKakaoAddressSheetBreakpoint], and [showKakaoAddressDialog] otherwise.
+/// Returns the picked address, or `null` when the user closes the search.
+///
+/// ```dart
+/// final address = await showKakaoAddressSearch(context);
+/// ```
+Future<KakaoAddress?> showKakaoAddressSearch(
+  BuildContext context, {
+  String title = '주소 검색',
+  String closeLabel = '닫기',
+  String scriptUrl = kDefaultPostcodeScriptUrl,
+}) {
+  final narrow =
+      MediaQuery.sizeOf(context).width < kKakaoAddressSheetBreakpoint;
+  return narrow
+      ? showKakaoAddressBottomSheet(
+          context,
+          title: title,
+          closeLabel: closeLabel,
+          scriptUrl: scriptUrl,
+        )
+      : showKakaoAddressDialog(
+          context,
+          title: title,
+          closeLabel: closeLabel,
+          scriptUrl: scriptUrl,
+        );
+}
+
 /// Opens the address search in a centered dialog.
 ///
 /// Returns the picked address, or `null` when the user closes the dialog.

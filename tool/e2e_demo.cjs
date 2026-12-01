@@ -75,10 +75,16 @@ async function waitForText(page, pattern) {
   return handle.jsonValue();
 }
 
-async function pickFirstResult(page) {
+async function pickFirstResult(page, { onTyping, onResults } = {}) {
   const frame = await postcodeFrame(page);
   const input = frame.locator('input[type="text"], input[type="search"]').first();
-  await input.fill(query);
+  if (onTyping) {
+    await input.focus();
+    await input.pressSequentially(query, { delay: 120 });
+    await onTyping();
+  } else {
+    await input.fill(query);
+  }
   await input.press('Enter');
   // The result list may live in a nested frame of the postcode frame.
   for (let i = 0; i < 40; i++) {
@@ -86,6 +92,10 @@ async function pickFirstResult(page) {
       if (!/kakao\.com/.test(f.url())) continue;
       const link = f.locator('.link_post, .list_post a, li a').first();
       if (await link.count() && await link.isVisible().catch(() => false)) {
+        if (onResults) {
+          await page.waitForTimeout(600);
+          await onResults();
+        }
         await link.click();
         return;
       }
@@ -142,6 +152,40 @@ async function run(build, browser) {
   await pickFirstResult(page);
   await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(shotDir, `${build}-5-mobile-filled.png`) });
+
+  // Mobile web: KakaoAddressField in a shipping form, recorded for the GIF.
+  const frames = path.join(shotDir, 'frames');
+  fs.rmSync(frames, { recursive: true, force: true });
+  fs.mkdirSync(frames, { recursive: true });
+  let n = 0;
+  const frame = async (repeat = 1) => {
+    const buf = await page.screenshot();
+    for (let i = 0; i < repeat; i++) {
+      fs.writeFileSync(path.join(frames, `f${String(n++).padStart(3, '0')}.png`), buf);
+    }
+  };
+  await page.getByRole('tab', { name: '배송지' }).click();
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: path.join(shotDir, `${build}-6-field-empty.png`) });
+  await frame(6);
+  await page.getByRole('button', { name: '배송지를 검색하세요' }).click();
+  await postcodeFrame(page);
+  await page.waitForTimeout(1200);
+  await frame(4);
+  await pickFirstResult(page, {
+    onTyping: async () => {
+      await page.screenshot({ path: path.join(shotDir, `${build}-7-searching.png`) });
+      await frame(4);
+    },
+    onResults: async () => {
+      await page.screenshot({ path: path.join(shotDir, `${build}-8-results.png`) });
+      await frame(6);
+    },
+  });
+  await waitForText(page, /\(\d{5}\) \S.+/);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: path.join(shotDir, `${build}-9-field-filled.png`) });
+  await frame(10);
 
   const usedWasm = loaded.some((u) => u.endsWith('main.dart.wasm'));
   const usedJs = loaded.some((u) => u.endsWith('main.dart.js'));

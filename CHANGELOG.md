@@ -1,3 +1,10 @@
+## 1.1.0
+
+* Added `KakaoAddressField`, a form field that opens the search on tap and shows the picked address. Pass `builder` to use your own field design.
+* Added `showKakaoAddressSearch`, which opens a bottom sheet on narrow screens and a dialog on wider ones.
+* README: real screenshots and a GIF from the example app, badges that show on pub.dev, a shorter 30-second example.
+* No breaking changes. Existing names stay as they are.
+
 ## 1.0.1
 
 * Documentation only. The README now covers features, a comparison with kpostal, platform support, setup, migration, roadmap and contributing. No API changes.

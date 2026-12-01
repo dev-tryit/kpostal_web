@@ -3,15 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const KpostalWebDemo());
 
-/// Opens the search the way that fits the screen: a bottom sheet on phones,
-/// a dialog on wider screens.
-Future<KakaoAddress?> searchAddress(BuildContext context, {String? title}) {
-  final isPhone = MediaQuery.sizeOf(context).width < 600;
-  return isPhone
-      ? showKakaoAddressBottomSheet(context, title: title ?? '주소 검색')
-      : showKakaoAddressDialog(context, title: title ?? '주소 검색');
-}
-
 class KpostalWebDemo extends StatelessWidget {
   const KpostalWebDemo({super.key});
 
@@ -135,7 +126,8 @@ class _SignUpDemoState extends State<SignUpDemo> {
   }
 
   Future<void> _search() async {
-    final address = await searchAddress(context);
+    // A bottom sheet on phones, a dialog on wider screens.
+    final address = await showKakaoAddressSearch(context);
     if (address == null) return;
     _postCode.text = address.postCode;
     _address.text = address.roadAddress;
@@ -205,16 +197,11 @@ class _ShippingDemoState extends State<ShippingDemo> {
       children: [
         Text('배송지', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 16),
-        OutlinedButton.icon(
-          onPressed: () async {
-            final picked = await showKakaoAddressBottomSheet(
-              context,
-              title: '배송지 검색',
-            );
-            if (picked != null) setState(() => _address = picked);
-          },
-          icon: const Icon(Icons.search),
-          label: Text(address == null ? '배송지 검색' : '배송지 바꾸기'),
+        // One line in a form: tap to search, the picked address shows here.
+        KakaoAddressField(
+          title: '배송지 검색',
+          hintText: '배송지를 검색하세요',
+          onChanged: (picked) => setState(() => _address = picked),
         ),
         if (address != null) ...[
           const SizedBox(height: 16),

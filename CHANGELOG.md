@@ -14,6 +14,18 @@ Renewal for current Flutter. Code written for 0.0.x keeps compiling.
 * Deprecated `JsUtil`. It will be removed in 0.2.0.
 * New example app with sign-up, shipping, dialog and inline demos. Added tests.
 
-## 0.0.1 to 0.0.6
+## 0.0.6 (2024-08-06)
 
-* Earlier releases. See the git history.
+* Lowered the `uuid` constraint for compatibility with more apps.
+
+## 0.0.3 to 0.0.5 (2024-06-24)
+
+* Reworked `KakaoAddressWidget` loading and embedding.
+
+## 0.0.2 (2023-06-30)
+
+* Example app and repository setup.
+
+## 0.0.1 (2023-06-21)
+
+* Initial release: Kakao Postcode search inside the Flutter Web widget tree.

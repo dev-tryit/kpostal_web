@@ -10,6 +10,9 @@ topics:
   - korea
   - kakao
   - web
+# The search works on the web only. Other platforms compile and show a notice.
+platforms:
+  web:
 screenshots:
   - description: Address search in a dialog.
     path: screenshots/wasm-1-dialog-open.png

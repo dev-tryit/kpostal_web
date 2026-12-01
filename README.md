@@ -8,7 +8,13 @@ Korean postal address search for **Flutter Web**, powered by the Kakao Postcode 
 
 ## Why
 
-Almost every Korean sign-up or checkout form asks for a postal address, and Kakao Postcode is the de facto standard for that search. The popular [`kpostal`](https://pub.dev/packages/kpostal) package covers Android and iOS but not the web. `kpostal_web` fills that gap for Flutter Web apps.
+Korean sign-up and checkout forms commonly ask for a postal address, and Kakao Postcode is a widely used way to search for one. When `kpostal_web` was first released in 2023, the popular [`kpostal`](https://pub.dev/packages/kpostal) package did not support the web, so it filled that gap for Flutter Web apps.
+
+Today it is the lightweight, web-only option:
+
+- It embeds Kakao's own script directly. There is no intermediate hosted page between your app and Kakao.
+- Its only dependency is `package:web`. No webview plugin.
+- It supports Flutter 3.22 and later, and both JavaScript and Wasm builds.
 
 ## Install
 
@@ -82,6 +88,9 @@ The example app is tested in Chrome with both builds, from typing a search to ge
 
 ## FAQ
 
+**How is it different from kpostal?**
+`kpostal` 2.0 added web support in 2026 and covers mobile and macOS too, with geocoding. On the web it shows a search page hosted by its maintainer inside an iframe. Choose `kpostal_web` if you only target the web and want Kakao embedded directly with one small dependency; choose `kpostal` if you want one package for mobile and web.
+
 **Does it run on Android or iOS?**
 It compiles there and shows a short notice, so an app that targets both web and mobile can depend on it. For the actual search on mobile use `kpostal`, for example behind `kIsWeb`.
 
@@ -102,7 +111,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## 한국어
 
-Flutter Web에서 카카오 우편번호 검색을 쓰는 패키지예요. 한국 서비스의 회원가입과 결제 화면에는 주소 입력이 거의 꼭 들어가요. 많이 쓰는 `kpostal`은 Android와 iOS만 지원해서, Flutter Web에서는 `kpostal_web`이 그 빈자리를 채워요.
+Flutter Web에서 카카오 우편번호 검색을 쓰는 패키지예요. 2023년에 처음 나왔을 때는 많이 쓰는 `kpostal`이 웹을 지원하지 않아서 그 빈자리를 채웠어요. 지금은 웹 전용 가벼운 선택지예요. 카카오 스크립트를 중간 페이지 없이 바로 넣고, 의존성은 `package:web` 하나예요. 모바일과 웹을 한 패키지로 쓰려면 2026년부터 웹을 지원하는 `kpostal`을 쓰면 돼요.
 
 **설치**
 

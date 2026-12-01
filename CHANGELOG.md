@@ -1,3 +1,7 @@
+## 1.0.1
+
+* Documentation only. The README now covers features, a comparison with kpostal, platform support, setup, migration, roadmap and contributing. No API changes.
+
 ## 1.0.0
 
 First stable release, rebuilt for current Flutter. The public API is now fixed: from here on, breaking changes go to 2.0.0. Code written for 0.0.x keeps compiling.

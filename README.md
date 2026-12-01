@@ -32,7 +32,7 @@ Korean address search that you drop **straight into a Flutter Web form**, powere
 
 `kpostal_web` focuses on the web only:
 
-| | kpostal 2.0.1 | kpostal_web 1.0.0 |
+| | kpostal 2.0.1 | kpostal_web 1.0 |
 | :- | :- | :- |
 | Platforms | Android, iOS, macOS, Web | Web |
 | How the search is shown on the web | `webview_flutter` page in an iframe, opened with `Navigator.push` | Kakao's script embedded in your widget tree |

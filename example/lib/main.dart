@@ -53,7 +53,7 @@ class _DemoHomeState extends State<DemoHome> {
     final wide = MediaQuery.sizeOf(context).width >= 840;
     final body = _pages[_index].page;
     return Scaffold(
-      appBar: AppBar(title: const Text('kpostal_web 1.0.0')),
+      appBar: AppBar(title: const Text('kpostal_web demo')),
       body: wide
           ? Row(
               children: [

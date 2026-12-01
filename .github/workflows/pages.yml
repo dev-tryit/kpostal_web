@@ -1,0 +1,33 @@
+name: Demo on GitHub Pages
+
+# Publishes example/ as a Wasm build with a JavaScript fallback.
+# Turn on Pages with "GitHub Actions" as the source before the first run.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build
+        working-directory: example
+        run: flutter build web --wasm --release --base-href /kpostal_web/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: example/build/web
+      - id: deployment
+        uses: actions/deploy-pages@v4

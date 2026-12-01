@@ -1,6 +1,8 @@
-## 0.1.0
+## 1.0.0
 
-Renewal for current Flutter. Code written for 0.0.x keeps compiling.
+First stable release, rebuilt for current Flutter. The public API is now fixed: from here on, breaking changes go to 2.0.0. Code written for 0.0.x keeps compiling.
+
+The repository moved to [dev-tryit/kpostal_web](https://github.com/dev-tryit/kpostal_web).
 
 * Moved from `dart:html` and `package:js` to `package:web` and `dart:js_interop`. The package now builds with `flutter build web --wasm`. 0.0.6 no longer compiled on recent Flutter because `package:js` dropped the APIs it used.
 * Load the Kakao Postcode script from `t1.kakaocdn.net`. Kakao announced the end of resources served from `daumcdn.net` and recommends `t1.kakaocdn.net`.
@@ -11,8 +13,30 @@ Renewal for current Flutter. Code written for 0.0.x keeps compiling.
 * `KakaoAddress.fromJson` turns missing fields into empty strings instead of throwing. Added `KakaoAddress.toJson`.
 * On Android, iOS and desktop the package now compiles and shows a short notice, so apps that also target mobile can depend on it. Use `kpostal` there.
 * Removed the unused `uuid` dependency.
-* Deprecated `JsUtil`. It will be removed in 0.2.0.
+* Deprecated `JsUtil`. It will be removed in 2.0.0.
 * New example app with sign-up, shipping, dialog and inline demos. Added tests.
+
+### Migrating from 0.0.x
+
+1. Change the constraint to `kpostal_web: ^1.0.0` and run `flutter pub get`. Your existing code compiles without changes.
+2. Optional: replace your own dialog around `KakaoAddressWidget` with one call.
+
+   ```dart
+   // 0.0.x
+   showDialog(
+     context: context,
+     builder: (_) => KakaoAddressWidget(
+       onComplete: (address) => setState(() => _address = address),
+       onClose: () => Navigator.pop(context),
+     ),
+   );
+
+   // 1.0.0
+   final address = await showKakaoAddressDialog(context);
+   ```
+
+3. If you used `JsUtil`, move to `dart:js_interop` and `package:web`. `JsUtil` still works in 1.x and shows a deprecation warning.
+4. If your site sets a Content Security Policy, allow `https://t1.kakaocdn.net` in `script-src` and `https://postcode.map.kakao.com` in `frame-src`.
 
 ## 0.0.6 (2024-08-06)
 

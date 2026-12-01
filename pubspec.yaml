@@ -1,9 +1,9 @@
 name: kpostal_web
 description: Korean postal address search for Flutter Web using the Kakao Postcode service. Works with package:web, dart:js_interop and Wasm builds.
-version: 0.1.0
-homepage: https://github.com/itphy-co/kpostal_web
-repository: https://github.com/itphy-co/kpostal_web
-issue_tracker: https://github.com/itphy-co/kpostal_web/issues
+version: 1.0.0
+homepage: https://github.com/dev-tryit/kpostal_web
+repository: https://github.com/dev-tryit/kpostal_web
+issue_tracker: https://github.com/dev-tryit/kpostal_web/issues
 topics:
   - address
   - postcode

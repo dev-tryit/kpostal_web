@@ -2,6 +2,8 @@
 
 Korean postal address search for **Flutter Web**, powered by the Kakao Postcode service.
 
+**[Try the live demo](https://dev-tryit.github.io/kpostal_web/)**, built with `--wasm`.
+
 [한국어 안내는 아래에 있어요.](#한국어)
 
 <img src="screenshots/wasm-1-dialog-open.png" alt="Address search in a dialog" width="640">
@@ -10,7 +12,7 @@ Korean postal address search for **Flutter Web**, powered by the Kakao Postcode 
 
 Korean sign-up and checkout forms commonly ask for a postal address, and Kakao Postcode is a widely used way to search for one. When `kpostal_web` was first released in 2023, the popular [`kpostal`](https://pub.dev/packages/kpostal) package did not support the web, so it filled that gap for Flutter Web apps.
 
-Today it is the lightweight, web-only option:
+Today it is a lightweight, web-only option:
 
 - It embeds Kakao's own script directly. There is no intermediate hosted page between your app and Kakao.
 - Its only dependency is `package:web`. No webview plugin.
@@ -101,7 +103,11 @@ Kakao Postcode does not return coordinates. Pass the address to a geocoding API 
 Allow `https://t1.kakaocdn.net` in `script-src` and `https://postcode.map.kakao.com` in `frame-src`. Kakao recommends allowing `*.kakaocdn.net`.
 
 **I am upgrading from 0.0.x.**
-Your code keeps compiling. `onClose` is now optional, `JsUtil` is deprecated, and the script now loads from `t1.kakaocdn.net`. See the [CHANGELOG](CHANGELOG.md).
+Your code keeps compiling. `onClose` is now optional, `JsUtil` is deprecated, and the script now loads from `t1.kakaocdn.net`. The [CHANGELOG](CHANGELOG.md) has step-by-step migration notes.
+
+## Versioning
+
+kpostal_web follows semantic versioning. The 1.x API is stable, and any breaking change will ship as 2.0.0.
 
 ## Changelog
 
@@ -131,7 +137,8 @@ print(address?.roadAddress); // 도로명 주소
 - 화면 안에 바로 넣으려면 크기를 준 `KakaoAddressWidget`을 쓰고, 주소를 고르면 검색 화면이 다시 준비돼요.
 - JavaScript 빌드와 Wasm 빌드 모두에서 Chrome으로 검색부터 결과 반환까지 시험했어요.
 - 보안 정책을 쓰는 사이트는 `script-src`에 `https://t1.kakaocdn.net`, `frame-src`에 `https://postcode.map.kakao.com`을 허용해 주세요.
-- 0.0.x에서 올리면 코드는 그대로 컴파일돼요. 바뀐 점은 [CHANGELOG](CHANGELOG.md)에 있어요.
+- 0.0.x에서 올리면 코드는 그대로 컴파일돼요. 바뀐 점과 옮기는 법은 [CHANGELOG](CHANGELOG.md)에 있어요.
+- 1.x의 API는 고정이에요. 기존 코드를 깨는 변경은 2.0.0으로 내요.
 
 ## License
 

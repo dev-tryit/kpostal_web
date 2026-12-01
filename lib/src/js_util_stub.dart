@@ -4,7 +4,7 @@ import 'constants.dart';
 ///
 /// Every method throws [UnsupportedError] outside the web.
 @Deprecated(
-  'JsUtil was an internal helper and will be removed in 0.2.0. '
+  'JsUtil was an internal helper and will be removed in 2.0.0. '
   'Use dart:js_interop and package:web directly.',
 )
 class JsUtil {

@@ -53,7 +53,7 @@ class _DemoHomeState extends State<DemoHome> {
     final wide = MediaQuery.sizeOf(context).width >= 840;
     final body = _pages[_index].page;
     return Scaffold(
-      appBar: AppBar(title: const Text('kpostal_web 0.1.0')),
+      appBar: AppBar(title: const Text('kpostal_web 1.0.0')),
       body: wide
           ? Row(
               children: [
@@ -207,8 +207,10 @@ class _ShippingDemoState extends State<ShippingDemo> {
         const SizedBox(height: 16),
         OutlinedButton.icon(
           onPressed: () async {
-            final picked =
-                await showKakaoAddressBottomSheet(context, title: '배송지 검색');
+            final picked = await showKakaoAddressBottomSheet(
+              context,
+              title: '배송지 검색',
+            );
             if (picked != null) setState(() => _address = picked);
           },
           icon: const Icon(Icons.search),
@@ -324,8 +326,10 @@ class _ResultTable extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(0, 6, 16, 6),
-                    child: Text(key,
-                        style: const TextStyle(fontFamily: 'monospace')),
+                    child: Text(
+                      key,
+                      style: const TextStyle(fontFamily: 'monospace'),
+                    ),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),

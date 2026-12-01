@@ -16,7 +16,7 @@ Renewal for current Flutter. Code written for 0.0.x keeps compiling.
 
 ## 0.0.6 (2024-08-06)
 
-* Lowered the `uuid` constraint for compatibility with more apps.
+* Lowered the `uuid` version constraint.
 
 ## 0.0.3 to 0.0.5 (2024-06-24)
 
@@ -24,7 +24,7 @@ Renewal for current Flutter. Code written for 0.0.x keeps compiling.
 
 ## 0.0.2 (2023-06-30)
 
-* Example app and repository setup.
+* Second release. See the git history.
 
 ## 0.0.1 (2023-06-21)
 
